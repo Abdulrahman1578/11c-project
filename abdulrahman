@@ -1,0 +1,75 @@
+Preset
+def preset(img):
+    img = resize_image(img)
+    img = grayscale(img)
+    img = caption(img)
+    return img
+
+Load image
+while True:
+    filename = input("Enter image filename: ")
+    img = cv2.imread(os.path.join("inputs", filename))
+
+    if img is not None:
+        print("Image opened successfully!")
+        break
+
+    print("Image not found. Try again.")
+
+Main menu
+while True:
+    print("\nYEARBOOK PHOTO EDITOR")
+    print("1. Resize")
+    print("2. Grayscale")
+    print("3. Caption")
+    print("4. Brightness")
+    print("5. Preset")
+    print("6. Preview")
+    print("7. Save")
+    print("8. Exit")
+
+    choice = input("Choose an option: ")
+
+    try:
+        if choice == "1":
+            img = resize_image(img)
+
+        elif choice == "2":
+            img = grayscale(img)
+
+        elif choice == "3":
+            img = caption(img)
+
+        elif choice == "4":
+            img = brightness(img)
+
+        elif choice == "5":
+            img = preset(img)
+            print("Preset completed!")
+
+        elif choice == "6":
+            if cv2.imwrite("outputs/preview.jpg", img):
+                print("Preview saved!")
+            else:
+                print("Preview failed.")
+
+        elif choice == "7":
+            name = os.path.basename(input("Enter new filename: "))
+            path = os.path.join("outputs", name)
+
+            if os.path.exists(path):
+                print("File already exists.")
+            elif cv2.imwrite(path, img):
+                print("Image saved!")
+            else:
+                print("Saving failed.")
+
+        elif choice == "8":
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Try again.")
+
+    except (ValueError, cv2.error):
+        print("Invalid input. Try again.")
